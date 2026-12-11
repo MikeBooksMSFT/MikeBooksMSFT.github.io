@@ -33,18 +33,18 @@
   <style>
     :root {
       color-scheme: light;
-      --cp-bg: #f8f6f0;
-      --cp-bg-elevated: #eef4f1;
+      --cp-bg: #f7f9fc;
+      --cp-bg-elevated: #eef5fb;
       --cp-surface: #ffffff;
-      --cp-surface-soft: #e7f0ec;
-      --cp-border: #c9d6d1;
-      --cp-border-strong: #829e96;
-      --cp-text: #172e2d;
-      --cp-text-muted: #415b56;
-      --cp-text-soft: #415b56;
-      --cp-accent: #145d53;
-      --cp-accent-hover: #0c473f;
-      --cp-accent-soft: rgba(20, 93, 83, 0.08);
+      --cp-surface-soft: #eaf3fa;
+      --cp-border: #cbd8e2;
+      --cp-border-strong: #829bae;
+      --cp-text: #102b40;
+      --cp-text-muted: #40596c;
+      --cp-text-soft: #40596c;
+      --cp-accent: #005a9e;
+      --cp-accent-hover: #004578;
+      --cp-accent-soft: rgba(0, 90, 158, 0.08);
       --cp-accent-fg: #ffffff;
       --cp-success: #16a34a;
       --cp-danger: #dc2626;
@@ -55,24 +55,24 @@
       --cp-panel: rgba(255, 255, 255, 0.86);
       --cp-panel-strong: rgba(255, 255, 255, 0.96);
       --cp-sheen: rgba(255, 255, 255, 0.55);
-      --cp-highlight: rgba(20, 93, 83, 0.14);
-      --cp-page-wash: #e7eee6;
+      --cp-highlight: rgba(0, 90, 158, 0.14);
+      --cp-page-wash: #dcecf7;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --cp-bg: #102724;
-      --cp-bg-elevated: #173a35;
-      --cp-surface: #1d443e;
-      --cp-surface-soft: #245249;
-      --cp-border: #45675e;
-      --cp-border-strong: #8baea0;
-      --cp-text: #f2f7f2;
-      --cp-text-muted: #c6ded2;
-      --cp-text-soft: #c6ded2;
-      --cp-accent: #a4dfc8;
-      --cp-accent-hover: #ccf0df;
-      --cp-accent-soft: rgba(164, 223, 200, 0.14);
-      --cp-accent-fg: #102724;
+      --cp-bg: #071b2b;
+      --cp-bg-elevated: #102d45;
+      --cp-surface: #15354a;
+      --cp-surface-soft: #164b67;
+      --cp-border: #33566a;
+      --cp-border-strong: #7894a3;
+      --cp-text: #f0f8fa;
+      --cp-text-muted: #b7d3dd;
+      --cp-text-soft: #c0d8e0;
+      --cp-accent: #8dc8e8;
+      --cp-accent-hover: #b7e0f3;
+      --cp-accent-soft: rgba(141, 200, 232, 0.14);
+      --cp-accent-fg: #071b2b;
       --cp-success: #4ade80;
       --cp-danger: #f87171;
       --cp-warning: #fbbf24;
@@ -82,8 +82,8 @@
       --cp-panel: rgba(41, 41, 41, 0.72);
       --cp-panel-strong: rgba(41, 41, 41, 0.96);
       --cp-sheen: rgba(255, 255, 255, 0.04);
-      --cp-highlight: rgba(164, 223, 200, 0.18);
-      --cp-page-wash: #1d4037;
+      --cp-highlight: rgba(141, 200, 232, 0.18);
+      --cp-page-wash: #123849;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -108,6 +108,7 @@
     .skip { position: fixed; z-index: 10; inset: 12px auto auto 12px; padding: 12px 20px; background: var(--cp-surface); transform: translateY(-180%); }
     .skip:focus { transform: translateY(0); }
     .header { position: sticky; top: 0; z-index: 5; background: var(--cp-bg); border-bottom: 1px solid var(--cp-border); }
+    .header::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, #005a9e, #0078d4 45%, #70b8dd 75%, #cfe7f3); }
     .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 1rem; font-weight: 650; white-space: nowrap; }
     .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; background: var(--cp-accent); color: var(--cp-accent-fg); border-radius: .7rem; font-size: .8rem; letter-spacing: -.04em; }
@@ -131,17 +132,17 @@
     .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 52px; padding: 13px 22px; border: 1px solid var(--cp-accent); border-radius: .625rem; background: var(--cp-accent); color: var(--cp-accent-fg); text-decoration: none; font-weight: 600; font-size: .9rem; }
     .button:hover { background: var(--cp-accent-hover); border-color: var(--cp-accent-hover); color: var(--cp-accent-fg); }
     .text-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: .9rem; font-weight: 600; }
-    .profile { position: relative; padding: 28px; overflow: hidden; border: 1px solid #47726a; border-radius: 16px; background: #173d36; color: #fff; box-shadow: 0 20px 50px #173d362b; }
-    .profile-top { display: flex; justify-content: space-between; gap: 8px; color: #d7eee3; }
-    .portrait-scene { display: grid; place-items: center; position: relative; min-height: 272px; margin-block: 16px; border-radius: .8rem; background: radial-gradient(circle at center, #456c59, #173d36 72%); }
-    .portrait-scene::before, .portrait-scene::after { content: ""; position: absolute; border: 1px solid #d7eee3; border-radius: 50%; width: 240px; height: 240px; }
+    .profile { position: relative; padding: 28px; overflow: hidden; border: 1px solid #38647c; border-radius: 16px; background: #102d45; color: #fff; box-shadow: 0 20px 50px #102d452b; }
+    .profile-top { display: flex; justify-content: space-between; gap: 8px; color: #d7eaf4; }
+    .portrait-scene { display: grid; place-items: center; position: relative; min-height: 272px; margin-block: 16px; border-radius: .8rem; background: radial-gradient(circle at center, #326985, #102d45 72%); }
+    .portrait-scene::before, .portrait-scene::after { content: ""; position: absolute; border: 1px solid #d7eaf4; border-radius: 50%; width: 240px; height: 240px; }
     .portrait-scene::after { width: 272px; height: 272px; border-style: dashed; }
     .portrait { position: relative; z-index: 1; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 8px solid var(--cp-surface); }
     .profile-caption { position: relative; margin-top: 8px; text-align: center; }
     .profile-caption strong { display: block; font-size: 1.2rem; font-weight: 600; }
-    .profile-caption p, .profile-award .muted { color: #d7eee3; font-size: .875rem; }
+    .profile-caption p, .profile-award .muted { color: #d7eaf4; font-size: .875rem; }
     .profile-award { display: flex; gap: 12px; align-items: center; margin-top: 24px; border-top: 1px solid #527382; padding-top: 20px; font-size: .85rem; line-height: 1.5; }
-    .award-icon { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; background: #315b4e; color: #d7eee3; border-radius: .625rem; font-size: 1.3rem; }
+    .award-icon { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; background: #164b67; color: #d7eaf4; border-radius: .625rem; font-size: 1.3rem; }
     .profile-award strong { display: block; font-weight: 600; }
     .hero-bottom { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--cp-border); color: var(--cp-text-soft); }
     .hero-bottom .micro { text-transform: uppercase; }
@@ -159,21 +160,26 @@
     .story-card p { font-size: .95rem; color: var(--cp-text-soft); }
     .story-card p + p { margin-top: 14px; }
     .work { background: var(--cp-bg-elevated); }
-    .project-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
-    .project-index a { display: flex; flex-direction: column; justify-content: center; min-height: 82px; padding: 14px 16px; border: 1px solid var(--cp-border-strong); border-radius: .7rem; background: var(--cp-surface); text-decoration: none; font-weight: 600; }
-    .project-index a:hover { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
-    .project-index span { color: var(--cp-text-soft); font-size: .75rem; font-weight: 400; }
+    .project-list { display: grid; gap: 12px; }
+    .project-item { border: 1px solid var(--cp-border-strong); border-radius: 12px; background: var(--cp-surface); scroll-margin-top: 110px; }
+    .project-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding: 16px 22px; cursor: pointer; list-style: none; }
+    .project-item > summary::-webkit-details-marker { display: none; }
+    .project-item > summary:hover { background: var(--cp-accent-soft); }
+    .project-item > summary::after { content: "+"; flex: none; color: var(--cp-accent); font-size: 1.5rem; line-height: 1; }
+    .project-item[open] > summary::after { content: "\2212"; }
+    .project-summary-title { display: block; font-size: 1.05rem; font-weight: 650; }
+    .project-summary-status { display: block; color: var(--cp-text-soft); font-size: .8rem; }
     .project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; padding: 40px; border: 1px solid var(--cp-border); border-top: 5px solid var(--cp-accent); border-radius: 16px; background: var(--cp-surface); box-shadow: 0 12px 30px #091f2c12; }
-    .project + .project { margin-top: 24px; }
+    .project-item .project { border: 0; border-top: 1px solid var(--cp-border); border-radius: 0 0 12px 12px; box-shadow: none; }
     .project h3 { font-size: 2.3rem; margin-top: 16px; letter-spacing: -.05em; }
     .project-lead { font-size: 1.2rem; margin-top: 12px; line-height: 1.5; }
     .project-copy { color: var(--cp-text-soft); margin-top: 20px; }
     .pill { display: inline-flex; padding: 4px 10px; background: var(--cp-accent-soft); border-radius: .625rem; color: var(--cp-accent); font-size: .75rem; font-weight: 600; }
     .project-note { margin-top: 18px; color: var(--cp-text-soft); font-size: .8rem; }
     .project-visual { padding: 28px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-bg-elevated); align-self: center; }
-    .game-visual { min-height: 220px; display: flex; align-items: end; background: #173d36; color: #fff; }
+    .game-visual { min-height: 220px; display: flex; align-items: end; background: #102d45; color: #fff; }
     .game-visual strong { font-size: 1.3rem; }
-    .game-visual p { margin-top: 6px; color: #d7eee3; }
+    .game-visual p { margin-top: 6px; color: #d7eaf4; }
     .visual-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--cp-border); }
     .visual-title strong { font-size: 1rem; letter-spacing: -.025em; }
     .flow { list-style: none; padding: 0; margin: 0; }
@@ -284,7 +290,6 @@
       .portrait-scene { min-height: 248px; }
       .project { gap: 28px; padding: 28px; }
       .project-visual { padding: 20px; }
-      .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .human, .contact-grid { gap: 40px; }
     }
     @media (max-width: 760px) {
@@ -337,7 +342,7 @@
       .theme-label { display: none; }
       .project { padding: 20px; }
       .project-visual { padding: 16px; }
-      .project-index { grid-template-columns: 1fr; }
+      .project-item > summary { padding-inline: 16px; }
       .contact-link { padding-inline: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -438,10 +443,10 @@
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Retail roots / Cloud &amp; AI / A builder's curiosity</span>
+          <span class="eyebrow">Brighton, Michigan / Great Lakes / Cloud &amp; AI</span>
           <h1 id="hero-title">Mike Books<span>.</span></h1>
           <p class="hero-title">People first.<br>Possibility next.<br><em>Let's make it useful.</em></p>
-          <p class="hero-copy">I help retail and consumer goods leaders connect cloud modernization and practical AI to what matters to their business. I bring people, ideas, and hands-on curiosity together to make technology easier to explore and put to work.</p>
+          <p class="hero-copy">I'm a change agent who believes positive intentions, hard work, and a strong team can make change meaningful. I help retail and consumer goods leaders use cloud and AI in ways that make work more human.</p>
           <p class="hero-role">Director, Azure Cloud and AI Platform Specialist, Strategic Accounts &middot; Microsoft</p>
           <div class="actions">
             <a class="button" href="#topics">See how I can help <span aria-hidden="true">&darr;</span></a>
@@ -450,16 +455,16 @@
           </div>
         </div>
         <aside class="profile" aria-label="Mike at a glance">
-          <div class="profile-top"><span class="micro">A LITTLE ABOUT ME</span><span class="micro" aria-hidden="true">MB</span></div>
+          <div class="profile-top"><span class="micro">BRIGHTON / MICHIGAN</span><span class="micro" aria-hidden="true">MB</span></div>
           <div class="portrait-scene"><img class="portrait" src="assets/mike-books.jpg" alt="Mike Books" width="200" height="200" fetchpriority="high"></div>
-          <div class="profile-caption"><strong>Mike Books</strong><p>Retail perspective. Cloud and AI experience.<br>Always curious about what we can build.</p></div>
+          <div class="profile-caption"><strong>Mike Books</strong><p>Midwest perspective. A team-first mindset.<br>Curious about what we can build together.</p></div>
           <div class="profile-award"><span class="award-icon" aria-hidden="true">&#10023;</span><div><strong>FY26 Gold Club</strong><span class="muted">Microsoft &middot; 2026</span></div></div>
         </aside>
       </div>
       <div class="proof-strip" aria-label="Experience at a glance">
         <div><strong>20+ years</strong><span>Connecting technology and business</span></div>
         <div><strong>Microsoft + AWS</strong><span>Experience across cloud platforms</span></div>
-        <div><strong>Retail, personally</strong><span>A story that started in my parents' stores</span></div>
+        <div><strong>Michigan perspective</strong><span>Retail roots and a team-first mindset</span></div>
       </div>
     </section>
     <section class="welcome" id="welcome" aria-labelledby="welcome-title">
@@ -467,8 +472,8 @@
         <div class="welcome-intro">
           <div><span class="eyebrow">A bit about my why</span><h2 id="welcome-title">Technology is most interesting when it helps people.</h2></div>
           <div class="welcome-copy">
-            <p>I grew up around my parents' retail stores, where business was personal and the people behind it mattered. That perspective has stayed with me from consulting and cloud services to today's AI work.</p>
-            <p>I like connecting the &ldquo;why&rdquo; with the &ldquo;how&rdquo;&mdash;listening first, bringing the right people together, and building something tangible enough to learn from.</p>
+            <p>My retail roots taught me to see the people behind the business. That perspective has stayed with me from consulting and cloud services to today's AI work.</p>
+            <p>I believe change starts with good intentions and works best when people move forward together. I love exploring how technology and AI can give us time back for the human connections that matter most.</p>
             <a class="text-link" href="#story">More of my story <span aria-hidden="true">&darr;</span></a>
           </div>
         </div>
@@ -522,7 +527,7 @@
       <div class="wrap">
         <div class="section-heading">
           <span class="eyebrow">02 / My story</span>
-          <div><h2 id="story-title">A career shaped by curiosity and connection.</h2><p class="section-intro">From my parents' stores to early cloud services and today's AI work, the thread through my career has stayed the same: understand people, connect ideas to outcomes, and build something useful.</p></div>
+          <div><h2 id="story-title">Retail roots. A team mindset. A belief in change.</h2><p class="section-intro">From retail to college baseball, cloud services, and today's AI work, the thread through my story is the same: work hard, bring people together, and make something useful.</p></div>
         </div>
         <div class="story-grid">
           <article class="story-card">
@@ -532,16 +537,16 @@
             <p>Those roots make the work personal. When I think about technology in retail, I think about the people behind the business, not just the systems inside it.</p>
           </article>
           <article class="story-card">
-            <span class="micro">THE EARLY CLOUD YEARS</span>
-            <h3>Helping businesses<br>take the next step.</h3>
-            <p>Early in my consulting career, I worked on Microsoft's Business Productivity Online Suite, or BPOS, a predecessor to Office 365.</p>
-            <p>That chapter gave me a firsthand perspective on the shift to cloud services. It still shapes my approach: connect what's technically possible with what people can put to work.</p>
+            <span class="micro">THE TEAM MINDSET</span>
+            <h3>Work hard.<br>Play together.</h3>
+            <p>I was a college baseball athlete and today I coach football. Both are part of how I think about hard work, teamwork, and helping people move forward together.</p>
+            <p>I bring that coach's mindset to change: listen, keep learning, and make space for the whole team.</p>
           </article>
           <article class="story-card">
             <span class="micro">WHERE I AM TODAY</span>
             <h3>Bring people<br>and ideas together.</h3>
-            <p>Today, my work at Microsoft centers on Azure, cloud, and AI for retail and consumer goods customers.</p>
-            <p>I bring people and perspectives together to explore practical solutions, grounded in business context and a shared sense of what matters.</p>
+            <p>From early work with cloud services to my work today at Microsoft, I have been drawn to helping people make sense of what's next.</p>
+            <p>Cloud and AI are exciting to me because they can free up time and attention for people, relationships, and the work that matters.</p>
           </article>
         </div>
       </div>
@@ -554,7 +559,7 @@
         </div>
         <div class="approach-grid">
           <article><span class="micro muted">LISTEN / TRANSLATE</span><h3>Understand before prescribing.</h3><p>Get close to the business problem. Ask direct questions, make tradeoffs understandable, and connect technical choices to the outcome people actually need.</p></article>
-          <article><span class="micro muted">ALIGN / ENABLE</span><h3>Make the team stronger.</h3><p>Connect people across disciplines and partners. Share context, mentor teammates, and turn individual learning into practices others can use.</p></article>
+          <article><span class="micro muted">ALIGN / ENABLE</span><h3>Coach the team forward.</h3><p>Bring people across disciplines and partners together. Share context, mentor teammates, and work hard toward a shared purpose.</p></article>
           <article><span class="micro muted">BUILD / LEARN</span><h3>Stay curious. Follow through.</h3><p>Make ideas tangible, learn from feedback, and adapt as requirements change. Keep security, governance, and customer trust part of the conversation from the start.</p></article>
         </div>
       </div>
@@ -563,15 +568,12 @@
       <div class="wrap">
         <div class="section-heading">
           <span class="eyebrow">04 / A builder's mindset</span>
-          <div><h2 id="work-title">Curiosity is a team sport.</h2><p class="section-intro">I build to learn, to start better conversations, and to make an idea tangible. These prototypes and pilots are invitations to explore&mdash;not claims of production results.</p></div>
+          <div><h2 id="work-title">Curiosity is a team sport.</h2><p class="section-intro">I build to learn, to start better conversations, and to make an idea tangible. These prototypes and pilots are invitations to explore&mdash;not claims of production results. Select a project to see its details.</p></div>
         </div>
-        <nav class="project-index" aria-label="Projects at a glance">
-          <a href="#customer-iq">Customer IQ <span>Customer context &middot; My working prototype, not a production service</span></a>
-          <a href="#mainstreet-ai">MainStreet AI <span>Personal AI &middot; My single-user prototype, not a public multi-user product</span></a>
-          <a href="#one-team">One Team, One Win <span>Teamwork &middot; My independent fictional pilot</span></a>
-          <a href="#f2f">F2F <span>Community support &middot; My concept demo, not a lending or payment service</span></a>
-        </nav>
-        <article class="project" id="customer-iq">
+        <div class="project-list">
+        <details class="project-item" id="customer-iq">
+          <summary><span><span class="project-summary-title">Customer IQ</span><span class="project-summary-status">Customer context &middot; Working prototype, not a production service</span></span></summary>
+          <article class="project">
           <div>
             <span class="pill">Featured project &middot; Working prototype</span>
             <h3>Customer IQ</h3>
@@ -591,8 +593,11 @@
             </ol>
             <p class="visual-footer micro">Context &rarr; Understanding &rarr; Action</p>
           </div>
-        </article>
-        <article class="project" id="mainstreet-ai">
+          </article>
+        </details>
+        <details class="project-item" id="mainstreet-ai">
+          <summary><span><span class="project-summary-title">MainStreet AI</span><span class="project-summary-status">Personal AI &middot; Single-user prototype, not a public multi-user product</span></span></summary>
+          <article class="project">
           <div>
             <span class="pill">Personal project &middot; Prototype</span>
             <h3>MainStreet AI</h3>
@@ -611,8 +616,11 @@
               <li><span class="flow-number" aria-hidden="true">03</span><div><h4>Make time for context</h4><p>Experiment with scheduled briefings.</p></div></li>
             </ol>
           </div>
-        </article>
-        <article class="project" id="one-team">
+          </article>
+        </details>
+        <details class="project-item" id="one-team">
+          <summary><span><span class="project-summary-title">One Team, One Win</span><span class="project-summary-status">Teamwork &middot; Independent fictional pilot</span></span></summary>
+          <article class="project">
           <div>
             <span class="pill">Independent project &middot; Pilot</span>
             <h3>One Team, One Win</h3>
@@ -623,8 +631,11 @@
           <div class="project-visual game-visual">
             <div><strong>Everyone moves together.</strong><p>Customer context &middot; Collaboration &middot; Shared outcomes</p></div>
           </div>
-        </article>
-        <article class="project" id="f2f">
+          </article>
+        </details>
+        <details class="project-item" id="f2f">
+          <summary><span><span class="project-summary-title">F2F</span><span class="project-summary-status">Community support &middot; Concept demo, not a lending or payment service</span></span></summary>
+          <article class="project">
           <div>
             <span class="pill">Community lending concept &middot; Interactive demo</span>
             <h3>F2F</h3>
@@ -643,7 +654,9 @@
               <li><span class="flow-number" aria-hidden="true">03</span><div><h4>Learn</h4><p>Try simulated conversations in the demo.</p></div></li>
             </ol>
           </div>
-        </article>
+          </article>
+        </details>
+        </div>
         <p class="work-footnote">From consulting on BPOS to building new prototypes, I enjoy making ideas tangible for people to explore and learn from.</p>
       </div>
     </section>
@@ -707,7 +720,7 @@
           <div><h3>Education &amp; professional foundations</h3><p>Business Management studies &middot; Davenport University</p><p class="credential-note">Experience across cloud strategy, architecture, enterprise sales, executive engagement, and cross-team collaboration.</p></div>
           <div><h3>Selected certifications &amp; training</h3><ul><li>AWS Certified Cloud Practitioner</li><li>Microsoft Certified: Azure Fundamentals</li><li>Microsoft Security, Compliance &amp; Identity Fundamentals</li><li>Microsoft Insight Selling Certified</li></ul><p class="credential-note">Listed in my January 2026 resume; current credential status has not been independently verified.</p></div>
         </div>
-        <div class="freshness"><span>Page updated <time datetime="2026-12-10">December 10, 2026</time></span><span>Career history based on my January 2026 resume; current experience may differ.</span><a class="screen-only" href="mailto:mbooks@outlook.com?subject=Your%20latest%20experience">Ask about my latest experience <span aria-hidden="true">&nearr;</span></a></div>
+        <div class="freshness"><span>Page updated <time datetime="2026-12-11">December 11, 2026</time></span><span>Career history based on my January 2026 resume; current experience may differ.</span><a class="screen-only" href="mailto:mbooks@outlook.com?subject=Your%20latest%20experience">Ask about my latest experience <span aria-hidden="true">&nearr;</span></a></div>
       </div>
     </section>
     <section class="section" id="recognition" aria-labelledby="recognition-title">
@@ -744,8 +757,8 @@
         <div>
           <span class="eyebrow">07 / Beyond the job title</span>
           <h2 id="beyond-title">People first.<br>On and off the field.</h2>
-          <p>Outside work, I'm a husband, dad of three boys, and youth football coach. The same people-first mindset that shapes my customer work shows up in how I spend time away from it.</p>
-          <p>My volunteer experience also includes supporting school technology, mentoring in Scouting, and contributing to animal-welfare fundraising and training.</p>
+          <p>I live in Brighton, Michigan, and I'm a dad of three boys who all play competitive sports, including basketball and football. We spend a lot of time in gyms and around the game.</p>
+          <p>As a football coach and former college baseball athlete, I value hard work and a team-first mentality. I love technology and AI in part because they can give me more time to spend with family.</p>
           <a class="text-link" href="https://www.linkedin.com/in/mbooks" style="margin-top:20px">The fuller picture on LinkedIn <span aria-hidden="true">&nearr;</span></a>
         </div>
         <article class="human-card">
@@ -820,6 +833,18 @@
       });
       window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
         if (event.matches) menu.open = false;
+      });
+
+      const projects = document.querySelectorAll(".project-item");
+      function openProject(hash) {
+        projects.forEach((project) => {
+          if (hash === `#${project.id}`) project.open = true;
+        });
+      }
+      openProject(window.location.hash);
+      window.addEventListener("hashchange", () => openProject(window.location.hash));
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", () => openProject(link.getAttribute("href")));
       });
 
       const printButton = document.getElementById("print-resume");
