@@ -121,8 +121,10 @@
     .theme-button:hover { border-color: var(--cp-accent); }
     .theme-symbol { font-size: 1.1rem; line-height: 1; }
     .mobile-menu { display: none; }
-    .hero { position: relative; isolation: isolate; padding-block: 96px 0; }
-    .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background-image: linear-gradient(var(--cp-border) 1px, transparent 1px), linear-gradient(90deg, var(--cp-border) 1px, transparent 1px); background-size: 44px 44px; opacity: .24; mask-image: linear-gradient(to bottom, #000, transparent 90%); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 96px 0; }
+    .hero-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; color: var(--cp-accent); opacity: .15; pointer-events: none; }
+    .hero-art path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .hero-art circle { fill: currentColor; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(240px, .65fr); gap: 72px; align-items: center; padding-bottom: 72px; }
     .hero h1 { margin-top: 20px; font-size: clamp(1.7rem, 2.3vw, 2.25rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.08; }
     .hero h1 span { color: var(--cp-accent); }
@@ -139,6 +141,10 @@
     .portrait-scene::before, .portrait-scene::after { content: ""; position: absolute; border: 1px solid #d7eaf4; border-radius: 50%; width: 240px; height: 240px; }
     .portrait-scene::after { width: 272px; height: 272px; border-style: dashed; }
     .portrait { position: relative; z-index: 1; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 8px solid var(--cp-surface); }
+    .portrait-signal { position: absolute; z-index: 2; width: 10px; height: 10px; border-radius: 50%; background: #8dc8e8; box-shadow: 0 0 0 4px #102d45; }
+    .portrait-signal.one { left: 12%; top: 28%; }
+    .portrait-signal.two { right: 12%; top: 38%; }
+    .portrait-signal.three { left: 50%; bottom: 3%; }
     .profile-caption { position: relative; margin-top: 8px; text-align: center; }
     .profile-caption strong { display: block; font-size: 1.2rem; font-weight: 600; }
     .profile-caption p, .profile-award .muted { color: #d7eaf4; font-size: .875rem; }
@@ -165,7 +171,7 @@
     .project-item { border: 1px solid var(--cp-border-strong); border-radius: 6px; background: var(--cp-surface); scroll-margin-top: 110px; }
     .project-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding: 16px 22px; cursor: pointer; list-style: none; }
     .project-item > summary::-webkit-details-marker { display: none; }
-    .project-item > summary:hover { background: var(--cp-accent-soft); }
+    .project-item > summary:hover, .project-item > summary:focus-visible { background: var(--cp-accent-soft); }
     .project-item > summary::after { content: "+"; flex: none; color: var(--cp-accent); font-size: 1.5rem; line-height: 1; }
     .project-item[open] > summary::after { content: "\2212"; }
     .project-summary-title { display: block; font-size: 1.05rem; font-weight: 650; }
@@ -237,11 +243,35 @@
     .welcome-copy p + p { margin-top: 16px; }
     .welcome-copy .text-link { margin-top: 12px; }
     .visitor-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
-    .visitor-path { display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 20px 12px 0 0; border-top: 2px solid var(--cp-accent); background: transparent; text-decoration: none; }
-    .visitor-path:hover { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
+    .visitor-path { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 20px 12px 0 0; border-top: 2px solid var(--cp-accent); background: transparent; text-decoration: none; }
+    .visitor-path::before { content: ""; position: absolute; top: -5px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--cp-accent); opacity: .35; }
+    .visitor-path:hover, .visitor-path:focus-visible { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
     .visitor-path strong { font-size: 1.05rem; }
     .visitor-path span { color: var(--cp-text-soft); font-size: .875rem; }
     .visitor-path .path-action { margin-top: auto; color: var(--cp-accent); font-weight: 600; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-art, .hero-art g, .portrait-scene::after, .portrait-signal, .visitor-path::before, .visitor-path .path-action, .project-item > summary::after, .contact-link > span[aria-hidden="true"] { transition: transform 240ms ease-out, opacity 240ms ease-out; }
+      .hero-art .route-one { transform: translate(var(--route-x, 0px), var(--route-y, 0px)); }
+      .hero-art .route-two { transform: translate(var(--route-back-x, 0px), var(--route-back-y, 0px)); }
+      .hero:focus-within .hero-art { opacity: .22; }
+      .hero:focus-within .portrait-scene::after { transform: rotate(12deg); }
+      .hero:focus-within .portrait-signal.one { transform: translate(4px, -5px); }
+      .hero:focus-within .portrait-signal.two { transform: translate(4px, 5px); }
+      .hero:focus-within .portrait-signal.three { transform: translate(-5px, -2px); }
+      .visitor-path:focus-visible::before { opacity: .7; transform: scale(1.35); }
+      .visitor-path:focus-visible .path-action, .project-item > summary:focus-visible::after { transform: translateX(3px); }
+      .contact-link:focus-visible > span[aria-hidden="true"] { transform: translate(3px, -3px); }
+      @media (hover: hover) and (pointer: fine) {
+        .hero:hover .hero-art { opacity: .22; }
+        .hero:hover .portrait-scene::after { transform: rotate(12deg); }
+        .hero:hover .portrait-signal.one { transform: translate(4px, -5px); }
+        .hero:hover .portrait-signal.two { transform: translate(4px, 5px); }
+        .hero:hover .portrait-signal.three { transform: translate(-5px, -2px); }
+        .visitor-path:hover::before { opacity: .7; transform: scale(1.35); }
+        .visitor-path:hover .path-action, .project-item > summary:hover::after { transform: translateX(3px); }
+        .contact-link:hover > span[aria-hidden="true"] { transform: translate(3px, -3px); }
+      }
+    }
     .featured-work { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, .7fr); gap: 36px; align-items: center; margin-top: 56px; padding: 32px; border: 1px solid var(--cp-border); background: var(--cp-surface); }
     .featured-work h3 { margin-top: 12px; font-size: clamp(1.5rem, 3vw, 2rem); }
     .featured-work p { max-width: 580px; margin-top: 12px; color: var(--cp-text-soft); }
@@ -450,6 +480,18 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <svg class="hero-art" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g class="route-one">
+          <path d="M-80 480 C120 280 245 540 455 345 S850 130 1280 260" />
+          <path d="M-80 500 C120 300 245 560 455 365 S850 150 1280 280" stroke-dasharray="5 13" />
+          <circle cx="185" cy="419" r="5" /><circle cx="455" cy="345" r="5" /><circle cx="805" cy="212" r="5" />
+        </g>
+        <g class="route-two">
+          <path d="M-70 145 C150 40 310 295 540 205 S920 55 1270 170" />
+          <path d="M-70 165 C150 60 310 315 540 225 S920 75 1270 190" stroke-dasharray="3 15" />
+          <circle cx="265" cy="188" r="4" /><circle cx="540" cy="205" r="4" /><circle cx="1010" cy="128" r="4" />
+        </g>
+      </svg>
       <div class="hero-grid">
         <div>
           <span class="eyebrow">Brighton, Michigan / Great Lakes / Cloud &amp; AI</span>
@@ -465,7 +507,7 @@
         </div>
         <aside class="profile" aria-label="Mike at a glance">
           <div class="profile-top"><span class="micro">BRIGHTON / MICHIGAN</span><span class="micro" aria-hidden="true">MB</span></div>
-          <div class="portrait-scene"><img class="portrait" src="assets/mike-books.jpg" alt="Mike Books" width="200" height="200" fetchpriority="high"></div>
+          <div class="portrait-scene"><img class="portrait" src="assets/mike-books.jpg" alt="Mike Books" width="200" height="200" fetchpriority="high"><span class="portrait-signal one" aria-hidden="true"></span><span class="portrait-signal two" aria-hidden="true"></span><span class="portrait-signal three" aria-hidden="true"></span></div>
           <div class="profile-caption"><strong>Mike Books</strong><p>Midwest perspective. A team-first mindset.<br>Curious about what we can build together.</p></div>
           <div class="profile-award"><span class="award-icon" aria-hidden="true">&#10023;</span><div><strong>FY26 Gold Club</strong><span class="muted">Microsoft &middot; 2026</span></div></div>
         </aside>
@@ -738,7 +780,7 @@
           <div><h3>Education &amp; professional foundations</h3><p>Business Management studies &middot; Davenport University</p><p class="credential-note">Experience across cloud strategy, architecture, enterprise sales, executive engagement, and cross-team collaboration.</p></div>
           <div><h3>Selected certifications &amp; training</h3><ul><li>AWS Certified Cloud Practitioner</li><li>Microsoft Certified: Azure Fundamentals</li><li>Microsoft Security, Compliance &amp; Identity Fundamentals</li><li>Microsoft Insight Selling Certified</li></ul><p class="credential-note">Listed in my January 2026 resume; current credential status has not been independently verified.</p></div>
         </div>
-        <div class="freshness"><span>Page updated <time datetime="2026-12-13">December 13, 2026</time></span><span>Career history based on my January 2026 resume; current experience may differ.</span><a class="screen-only" href="mailto:mbooks@outlook.com?subject=Your%20latest%20experience">Ask about my latest experience <span aria-hidden="true">&nearr;</span></a></div>
+        <div class="freshness"><span>Page updated <time datetime="2026-12-13">December 13, 2026</time></span><a class="screen-only" href="mailto:mbooks@outlook.com?subject=Your%20latest%20experience">Ask about my latest experience <span aria-hidden="true">&nearr;</span></a></div>
       </div>
     </section>
     <section class="section" id="recognition" aria-labelledby="recognition-title">
@@ -878,6 +920,43 @@
         earlyCareer.open = wasEarlyCareerOpen;
       });
 
+    })();
+  </script>
+  <script>
+    (() => {
+      const hero = document.getElementById("top");
+      const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+      const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      let frame = 0;
+      let x = 0;
+      let y = 0;
+
+      function resetRoutes() {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        ["--route-x", "--route-y", "--route-back-x", "--route-back-y"].forEach((name) => hero.style.removeProperty(name));
+      }
+
+      hero.addEventListener("pointermove", (event) => {
+        if (!motion.matches || !pointer.matches || (event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
+        const bounds = hero.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+        y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          frame = 0;
+          if (!motion.matches || !pointer.matches) return;
+          hero.style.setProperty("--route-x", `${(x * 18).toFixed(1)}px`);
+          hero.style.setProperty("--route-y", `${(y * 12).toFixed(1)}px`);
+          hero.style.setProperty("--route-back-x", `${(x * -12).toFixed(1)}px`);
+          hero.style.setProperty("--route-back-y", `${(y * -8).toFixed(1)}px`);
+        });
+      });
+      hero.addEventListener("pointerleave", resetRoutes);
+      window.addEventListener("blur", resetRoutes);
+      motion.addEventListener("change", resetRoutes);
+      pointer.addEventListener("change", resetRoutes);
     })();
   </script>
 </body>
