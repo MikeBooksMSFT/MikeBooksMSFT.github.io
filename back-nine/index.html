@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent concept for a cross-state corporate golf outing. Explore the idea and try the synthetic demo.">
+  <meta name="theme-color" content="#101a18">
+  <title>Closer by golf | An independent concept</title>
+  <style>
+    :root{color-scheme:light;--ink:#131d19;--dark:#101a18;--lime:#a8ce41;--paper:#f5f6f1;--muted:#526159;--line:#dce4d8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+    a{color:inherit}a:focus-visible,video:focus-visible{outline:3px solid #649608;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2{font-style:italic;letter-spacing:-.045em;line-height:1.04}h1{font-size:clamp(3.2rem,7vw,6.8rem);max-width:780px}h2{font-size:clamp(2rem,4vw,3.8rem)}h3{font-size:1.12rem;line-height:1.3}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}.notice{background:#e8f2d2;color:#253b18;text-align:center;padding:9px 24px;font-size:.8rem;font-weight:700}
+    header{background:#fff;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.wordmark{font-size:.92rem;font-weight:800;letter-spacing:.11em;text-decoration:none}.wordmark small{display:block;color:#637169;font-size:.62rem;letter-spacing:.08em;font-weight:600}.navlinks{display:flex;align-items:center;gap:25px}.navlinks>a:not(.button){font-size:.82rem;font-weight:700;text-decoration:none}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:12px 20px;border-radius:4px;background:var(--lime);color:#101a18;font-weight:800;text-decoration:none;font-size:.9rem}.button:hover{background:#c1e35d}.button.secondary{color:white;background:transparent;border:1px solid #91a599}.button.secondary:hover{background:#26382d}
+    .hero{background:var(--dark);color:white;overflow:hidden}.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center;padding:76px 0 84px}.eyebrow{font-size:.74rem;letter-spacing:.17em;font-weight:800;text-transform:uppercase;color:#b5d965;margin-bottom:19px}.hero h1 span{color:var(--lime)}.hero-copy{max-width:610px;color:#d9e3d9;font-size:1.14rem;margin:22px 0 26px}.actions{display:flex;flex-wrap:wrap;gap:12px}.hero small{display:block;color:#b6c8b7;margin-top:18px}.hero-visual{position:relative;padding:16px;border:1px solid #415349;background:#1b2c24;border-radius:10px;box-shadow:0 20px 70px #0005}.hero-visual img{display:block;width:100%;height:auto;border-radius:4px}.visual-label{font-size:.7rem;letter-spacing:.12em;color:#d8e6d3;font-weight:700;margin-bottom:10px}
+    section{padding:80px 0}.section-lead{max-width:740px;color:var(--muted);font-size:1.08rem;margin-top:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:26px}.card b.number{display:block;color:#729a1c;font-size:.8rem;letter-spacing:.13em;margin-bottom:18px}.card p{color:var(--muted);font-size:.96rem;margin-top:11px}
+    .route{margin-top:32px;background:#e6ecd9;border-radius:8px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}.route strong{font-size:1.05rem}.route span{color:#536347}.route .arrow{color:#678f15;font-size:1.6rem}
+    .film{background:#e9ede4}.film-grid{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:45px}.film p{color:var(--muted);margin:18px 0}.video-wrap{border-radius:8px;overflow:hidden;background:#050b08}.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9}.caption{font-size:.8rem;color:var(--muted);margin-top:10px}.film .caption{margin-top:10px}
+    .pilot{background:#fff}.pilot-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.pilot ul{padding-left:22px;margin:0;color:#3b4e42}.pilot li{margin:0 0 12px}.callout{border-left:4px solid var(--lime);background:#f1f5e9;padding:18px 20px;margin-top:24px;color:#3d5143}.boundary{padding:34px 0 55px}.boundary-box{border:1px solid #c9d6c1;border-radius:8px;padding:25px;background:#edf2e8}.boundary-box h2{font-size:1.45rem;font-style:normal;letter-spacing:0}.boundary-box p{color:#415349;margin-top:10px}
+    .final{background:var(--dark);color:white;padding:65px 0}.final .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}.final p{color:#c6d5c7;margin-top:12px}.footer{padding:24px 0;color:#617166;font-size:.8rem}.footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-inner,.film-grid,.pilot-grid{grid-template-columns:1fr}.hero-inner{padding:55px 0 60px}.hero-visual{max-width:650px}.cards{grid-template-columns:1fr}.film-grid,.pilot-grid{gap:28px}.navlinks>a:not(.button){display:none}.final .wrap{align-items:flex-start;flex-direction:column}section{padding:58px 0}}
+    @media(max-width:420px){.wrap{width:calc(100% - 32px)}.wordmark{font-size:.78rem}.nav .button{min-height:44px;padding:10px 12px;font-size:.78rem}h1{font-size:3rem}.hero-copy{font-size:1rem}.actions .button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="notice">Independent concept · Not affiliated with or endorsed by The Back Nine</div>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">CLOSER BY GOLF <small>A BACK NINE–INSPIRED CONCEPT</small></a>
+      <div class="navlinks"><a href="#how">How it works</a><a href="#pilot">The pilot</a><a class="button" href="./demo/">Try the demo <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">A better kind of business connection</p>
+          <h1>Two cities.<br><span>One great outing.</span></h1>
+          <p class="hero-copy">A Michigan host and a California customer meet at local golf simulators—without either one taking a flight. Imagine making the whole experience easier to arrange.</p>
+          <div class="actions"><a class="button" href="./demo/">Try the interactive demo <span aria-hidden="true">↗</span></a><a class="button secondary" href="#film">Watch the 49-second sizzle</a></div>
+          <small>Synthetic demo · No account, payment, or real booking</small>
+        </div>
+        <div class="hero-visual"><p class="visual-label">THE EXPERIENCE · SYNTHETIC DEMO</p><img src="./media/dashboard.png" width="1280" height="720" alt="The concept's synthetic golf outing dashboard." fetchpriority="high"></div>
+      </div>
+    </div>
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow" style="color:#608216">THE IDEA</p>
+        <h2>Make distance feel<br>less distant.</h2>
+        <p class="section-lead">A better conversation can start with something fun. This concept proposes coordinating the local logistics around a shared golf outing so a host can focus on the guest.</p>
+        <div class="route"><strong>Michigan host</strong><span class="arrow" aria-hidden="true">↔</span><strong>California guest</strong><span>Two local bays · one planned outing</span></div>
+        <div class="cards">
+          <article class="card"><b class="number">01 / PLAN</b><h3>Invite someone worth knowing.</h3><p>Choose a guest, explore fictional local bays, and find a time that works in both time zones.</p></article>
+          <article class="card"><b class="number">02 / PLAY</b><h3>Make the guest feel welcome.</h3><p>Preview host-funded guest access, play a short synthetic round, and enter scores on a shared demo scorecard.</p></article>
+          <article class="card"><b class="number">03 / REMEMBER</b><h3>Leave with more than a score.</h3><p>Explore separate business and fun/golf recap previews. Business notes never appear in the fun recap.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="film" id="film">
+      <div class="wrap film-grid">
+        <div><p class="eyebrow" style="color:#608216">SEE IT IN ACTION</p><h2>The idea in<br>49 seconds.</h2><p>See the synthetic host-to-guest journey, from paired local venues to separate recap previews.</p><a class="button" href="./demo/">Explore the demo <span aria-hidden="true">↗</span></a></div>
+        <div><div class="video-wrap"><video controls playsinline preload="metadata" poster="./media/dashboard.png" aria-label="Captioned concept sizzle video"><source src="./media/sizzle.webm" type="video/webm">Your browser cannot play this video. <a href="./media/sizzle.webm">Download the WebM video</a>.</video></div><p class="caption">Silent, with on-screen captions. Independent concept; all demo data is synthetic.</p></div>
+      </div>
+    </section>
+    <section class="pilot" id="pilot">
+      <div class="wrap pilot-grid">
+        <div><p class="eyebrow" style="color:#608216">A PRACTICAL FIRST STEP</p><h2>Start small.<br>Learn what works.</h2><p class="section-lead">The proposal is a paid, concierge-led Michigan–California pilot—not a national launch or a claim that partners are already onboard.</p></div>
+        <div><ul><li>Seek permission from two suitable venues and verify guest access, available bays, pricing, and course rights.</li><li>Test whether corporate hosts will pay for a coordinated outing and whether guests would choose it again.</li><li>Measure successful check-ins, organizer effort, repeat demand, and actual cost before investing in integrations.</li></ul><div class="callout"><strong>What would success mean?</strong> A reliable experience that guests enjoy, venues can support, and a corporate buyer will purchase again at a sustainable price.</div></div>
+      </div>
+    </section>
+    <div class="boundary"><div class="wrap boundary-box"><h2>What this demo is—and isn’t.</h2><p>This is an independent, synthetic concept inspired by The Back Nine’s public website; it is not its product or an endorsement. Venue names, availability, credits and outcomes are fictional. All integrations, including Back Nine, Outlook/Microsoft Graph, Google and recap services, are mock-only. No real bookings, invitations, payments, sign-in or recording occur. Manually entered scores do not synchronize simulator gameplay. A real service would need venue permission, compatible technology, authorized APIs and participant consent before any conversation-derived content is captured or shared.</p></div></div>
+    <div class="final"><div class="wrap"><div><p class="eyebrow">YOUR TURN</p><h2>See how it could feel.</h2><p>Walk through the complete Michigan-to-California demo.</p></div><a class="button" href="./demo/">Try the interactive demo <span aria-hidden="true">↗</span></a></div></div>
+  </main>
+  <footer class="footer"><div class="wrap"><strong>Closer by Golf · independent concept</strong><span>Synthetic demonstration · no affiliation or endorsement</span></div></footer>
+</body>
+</html>
